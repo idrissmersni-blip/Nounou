@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+
+<html lang="ar">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>نها</title>
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap');
+
+        
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            background: #0a0a0a;
+
+            background-image: radial-gradient(circle at 30% 30%, #330000 0%, #000000 80%);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-family: 'Cairo', sans-serif;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+        body::before {
+
+            content: '';
+
+            position: absolute;
+
+            width: 200%;
+
+            height: 200%;
+
+            background: repeating-linear-gradient(45deg, #1a0000 0px, #1a0000 2px, #000000 2px, #000000 10px);
+
+            opacity: 0.1;
+
+            animation: move 20s linear infinite;
+
+        }
+
+        @keyframes move {
+
+            0% { transform: translate(-10%, -10%) rotate(0deg); }
+
+            100% { transform: translate(10%, 10%) rotate(10deg); }
+
+        }
+
+        .container {
+
+            position: relative;
+
+            z-index: 10;
+
+            text-align: center;
+
+            padding: 20px;
+
+            max-width: 900px;
+
+            width: 100%;
+
+        }
+
+        .heart-container {
+
+            position: relative;
+
+            width: 350px;
+
+            height: 350px;
+
+            margin: 0 auto 50px;
+
+            cursor: pointer;
+
+            filter: drop-shadow(0 0 30px #8b0000);
+
+            transition: filter 0.5s;
+
+        }
+
+        .heart-container:hover {
+
+            filter: drop-shadow(0 0 50px #b30000);
+
+        }
+
+        .heart {
+
+            width: 100%;
+
+            height: 100%;
+
+            background: #1a0000;
+
+            position: relative;
+
+            transform: rotate(-45deg);
+
+            animation: brokenHeartbeat 2.5s ease-in-out infinite;
+
+            border: 3px solid #8b0000;
+
+            box-shadow: inset 0 0 30px #330000;
+
+        }
+
+        .heart::before,
+
+        .heart::after {
+
+            content: '';
+
+            position: absolute;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: inherit;
+
+            border: 3px solid #8b0000;
+
+            top: 0;
+
+            left: 0;
+
+        }
+
+        .heart::before {
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            border-radius: 50%;
+
+        }
+
+        .heart::after {
+
+            top: -50%;
+
+            left: 0;
+
+            border-radius: 50%;
+
+        }
+
+        .crack {
+
+            position: absolute;
+
+            top: 50%;
+
+            left: 50%;
+
+            width: 60%;
+
+            height: 3px;
+
+            background: #660000;
+
+            transform: translate(-50%, -50%) rotate(45deg);
+
+            z-index: 15;
+
+            box-shadow: 0 0 20px #ff0000;
+
+            animation: crackFlicker 3s infinite;
+
+        }
+
+        .crack::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: -20px;
+
+            left: 50%;
+
+            width: 3px;
+
+            height: 40px;
+
+            background: #660000;
+
+            transform: rotate(45deg);
+
+            box-shadow: 0 0 20px #ff0000;
+
+        }
+
+        @keyframes brokenHeartbeat {
+
+            0%, 100% { 
+
+                transform: rotate(-45deg) scale(1);
+
+                background: #1a0000;
+
+            }
+
+            15% { 
+
+                transform: rotate(-45deg) scale(1.1);
+
+                background: #330000;
+
+            }
+
+            30% { 
+
+                transform: rotate(-45deg) scale(0.9);
+
+                background: #1a0000;
+
+            }
+
+            45% { 
+
+                transform: rotate(-45deg) scale(1.05);
+
+                background: #4d0000;
+
+            }
+
+            60% { 
+
+                transform: rotate(-45deg) scale(1);
+
+                background: #1a0000;
+
+            }
+
+        }
+
+        @keyframes crackFlicker {
+
+            0%, 100% { opacity: 0.5; }
+
+            50% { opacity: 1; }
+
+        }
+
+        .name {
+
+            position: absolute;
+
+            top: 45%;
+
+            left: 50%;
+
+            transform: translate(-50%, -50%) rotate(45deg);
+
+            z-index: 20;
+
+            font-size: 5rem;
+
+            font-weight: 900;
+
+            color: #330000;
+
+            text-shadow: 0 0 10px #8b0000,
+
+                         0 0 20px #b30000,
+
+                         0 0 30px #ff0000;
+
+            font-family: 'Amiri', serif;
+
+            white-space: nowrap;
+
+            letter-spacing: 8px;
+
+            animation: nameFlicker 3s infinite;
+
+            opacity: 0.9;
+
+        }
+
+        @keyframes nameFlicker {
+
+            0%, 100% { 
+
+                opacity: 0.7;
+
+                text-shadow: 0 0 10px #8b0000, 0 0 20px #b30000;
+
+            }
+
+            50% { 
+
+                opacity: 1;
+
+                text-shadow: 0 0 20px #ff0000, 0 0 40px #b30000, 0 0 60px #660000;
+
+            }
+
+        }
+
+        .poetry {
+
+            background: rgba(0, 0, 0, 0.8);
+
+            border: 2px solid #330000;
+
+            border-radius: 0;
+
+            padding: 40px 30px;
+
+            margin-top: 20px;
+
+            box-shadow: 0 0 50px rgba(139, 0, 0, 0.3),
+
+                        inset 0 0 30px rgba(139, 0, 0, 0.2);
+
+            position: relative;
+
+            backdrop-filter: blur(5px);
+
+        }
+
+        .poetry::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: 10px;
+
+            left: 10px;
+
+            right: 10px;
+
+            bottom: 10px;
+
+            border: 1px dashed #330000;
+
+            pointer-events: none;
+
+        }
+
+        .poetry p {
+
+            font-size: 2rem;
+
+            line-height: 2.8rem;
+
+            color: #4d0000;
+
+            margin: 25px 0;
+
+            position: relative;
+
+            z-index: 2;
+
+            font-family: 'Amiri', serif;
+
+            font-weight: 700;
+
+            text-align: center;
+
+            text-shadow: 0 0 5px #8b0000;
+
+            transition: all 0.3s;
+
+        }
+
+        .poetry p:hover {
+
+            color: #660000;
+
+            text-shadow: 0 0 15px #ff0000;
+
+        }
+
+        .poetry p:first-child {
+
+            font-size: 2.3rem;
+
+            border-bottom: 2px solid #330000;
+
+            padding-bottom: 20px;
+
+            margin-bottom: 30px;
+
+            font-style: normal;
+
+        }
+
+        .poetry p:last-child {
+
+            margin-top: 30px;
+
+            font-size: 1.8rem;
+
+            font-style: italic;
+
+            border-top: 2px solid #330000;
+
+            padding-top: 20px;
+
+        }
+
+        .tear {
+
+            position: absolute;
+
+            width: 4px;
+
+            height: 4px;
+
+            background: #660000;
+
+            border-radius: 50%;
+
+            opacity: 0;
+
+            animation: tearDrop 4s infinite;
+
+            box-shadow: 0 0 10px #b30000;
+
+        }
+
+        @keyframes tearDrop {
+
+            0% { 
+
+                transform: translateY(-100px) scale(1);
+
+                opacity: 0.8;
+
+            }
+
+            70% { 
+
+                transform: translateY(100px) scale(1.2);
+
+                opacity: 0.4;
+
+            }
+
+            100% { 
+
+                transform: translateY(200px) scale(0);
+
+                opacity: 0;
+
+            }
+
+        }
+
+        .darkness {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: radial-gradient(circle at 50% 50%, transparent 0%, #000000 100%);
+
+            pointer-events: none;
+
+            z-index: 5;
+
+            animation: darkPulse 5s infinite;
+
+        }
+
+        @keyframes darkPulse {
+
+            0%, 100% { opacity: 0.5; }
+
+            50% { opacity: 0.8; }
+
+        }
+
+        .message {
+
+            position: fixed;
+
+            top: 20px;
+
+            left: 50%;
+
+            transform: translateX(-50%) translateY(-200%);
+
+            background: #0a0a0a;
+
+            border: 2px solid #330000;
+
+            padding: 20px 40px;
+
+            color: #8b0000;
+
+            font-size: 1.8rem;
+
+            font-weight: 700;
+
+            box-shadow: 0 0 50px #330000;
+
+            z-index: 1000;
+
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+            font-family: 'Amiri', serif;
+
+            text-align: center;
+
+            white-space: nowrap;
+
+            letter-spacing: 2px;
+
+        }
+
+        .message.show {
+
+            transform: translateX(-50%) translateY(0);
+
+        }
+
+        .message::before {
+
+            content: '•';
+
+            position: absolute;
+
+            left: 10px;
+
+            color: #660000;
+
+            animation: blink 1s infinite;
+
+        }
+
+        .message::after {
+
+            content: '•';
+
+            position: absolute;
+
+            right: 10px;
+
+            color: #660000;
+
+            animation: blink 1s infinite reverse;
+
+        }
+
+        @keyframes blink {
+
+            0%, 100% { opacity: 1; }
+
+            50% { opacity: 0; }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .heart-container {
+
+                width: 250px;
+
+                height: 250px;
+
+            }
+
+            
+
+            .name {
+
+                font-size: 3.5rem;
+
+            }
+
+            
+
+            .poetry p {
+
+                font-size: 1.5rem;
+
+                line-height: 2rem;
+
+            }
+
+            
+
+            .poetry p:first-child {
+
+                font-size: 1.8rem;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="darkness"></div>
+
+    
+
+    <div class="message" id="message">
+
+        نها ... حتى القلب المكسور ينبض باسمك
+
+    </div>
+
+    <div class="container">
+
+        <div class="heart-container" id="heartContainer">
+
+            <div class="heart">
+
+                <div class="crack"></div>
+
+            </div>
+
+            <div class="name">نها</div>
+
+        </div>
+
+        <div class="poetry">
+
+            <p>نها ...</p>
+
+            <p>قلبي كان وطن<br>صار بعدك حطام<br>والشوق في عروقي<br>صار نار وضلام</p>
+
+            <p>نها ...<br>كنت العمر و الروح<br>و الآن أنا و الذكري<br>و جرح ما يروح</p>
+
+            <p>ما بكيتك ... أنا أبكي عمري اللي راح<br>في يدين ما كانت أمان</p>
+
+            <p>— قلب مكسور</p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const heartContainer = document.getElementById('heartContainer');
+
+        const message = document.getElementById('message');
+
+        
+
+        for (let i = 0; i < 20; i++) {
+
+            const tear = document.createElement('div');
+
+            tear.classList.add('tear');
+
+            tear.style.left = Math.random() * 100 + '%';
+
+            tear.style.animationDelay = Math.random() * 5 + 's';
+
+            tear.style.animationDuration = (Math.random() * 3 + 3) + 's';
+
+            document.body.appendChild(tear);
+
+        }
+
+        const poems = [
+
+            'نها ...\nكان لي قلب\nصار بعدك أطلال\nواللي كان أمان\nصار اليوم محال',
+
+            
+
+            'نها ...\nتعبت ألملم جرحي\nوفي كل مرة\nألقى اسمك\nمدموج بتراب قلبي',
+
+            
+
+            'نها ...\nما تحس فيني\nولا تشوف جرحي\nأنا وحدي\nو جرحي وحدو\nو اسمك وسط قلبي',
+
+            
+
+            'نها ...\nكانت أيامنا\nو الآن\nلا أيام\nلا نها\nغير جرح و ذكرى'
+
+        ];
+
+        let currentPoemIndex = 0;
+
+        const poetryDiv = document.querySelector('.poetry');
+
+        
+
+        setInterval(() => {
+
+            const poemLines = poems[currentPoemIndex].split('\n');
+
+            const pElements = poetryDiv.querySelectorAll('p');
+
+            
+
+            if (pElements.length >= 4) {
+
+                pElements[1].innerHTML = poemLines[1] || pElements[1].innerHTML;
+
+                pElements[2].innerHTML = poemLines[2] || pElements[2].innerHTML;
+
+                pElements[3].innerHTML = poemLines[3] || pElements[3].innerHTML;
+
+            }
+
+            
+
+            currentPoemIndex = (currentPoemIndex + 1) % poems.length;
+
+        }, 5000);
+
+        heartContainer.addEventListener('click', function() {
+
+            message.classList.add('show');
+
+            
+
+            document.body.style.background = '#1a0000';
+
+            document.body.style.backgroundImage = 'radial-gradient(circle at 30% 30%, #4d0000 0%, #000000 80%)';
+
+            
+
+            setTimeout(() => {
+
+                document.body.style.background = '#0a0a0a';
+
+                document.body.style.backgroundImage = 'radial-gradient(circle at 30% 30%, #330000 0%, #000000 80%)';
+
+            }, 300);
+
+            
+
+            setTimeout(() => {
+
+                message.classList.remove('show');
+
+            }, 3000);
+
+            
+
+            heartContainer.style.animation = 'none';
+
+            heartContainer.offsetHeight;
+
+            heartContainer.style.animation = '';
+
+        });
+
+        heartContainer.addEventListener('mousemove', function(e) {
+
+            const rect = heartContainer.getBoundingClientRect();
+
+            const x = e.clientX - rect.left;
+
+            const y = e.clientY - rect.top;
+
+            
+
+            const centerX = rect.width / 2;
+
+            const centerY = rect.height / 2;
+
+            
+
+            const tiltX = (y - centerY) / 30;
+
+            const tiltY = (centerX - x) / 30;
+
+            
+
+            heartContainer.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+
+        });
+
+        heartContainer.addEventListener('mouseleave', function() {
+
+            heartContainer.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+
+        });
+
+        window.onload = function() {
+
+            console.log('قلب مكسور لنها');
+
+        };
+
+    </script>
+
+</body>
+
+</html>
